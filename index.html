@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Social Media - Complete Guide 2024</title>
+    <meta name="description" content="Complete guide to Chinese social media platforms: WeChat, Douyin, Xiaohongshu, Weibo and more. Statistics, analysis and insights from China's digital ecosystem.">
+    <meta name="keywords" content="chinese social media, wechat, douyin, xiaohongshu, weibo, qq, kuaishou, bilibili, china social platforms">
+    <meta name="author" content="China Social Guide">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Chinese Social Media - Complete Guide 2024">
+    <meta property="og:description" content="Discover China's digital universe through platforms connecting over 1 billion users.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ulebm7zsurrea.ok.kimi.link/en/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Vanta.js for animated background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.birds.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #DC2626;
+            --warm-gray: #F5F5F4;
+            --charcoal: #374151;
+            --soft-white: #FEFEFE;
+            --accent-gold: #F59E0B;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--warm-gray);
+            color: var(--charcoal);
+            line-height: 1.7;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+        }
+        
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.75rem;
+            line-height: 1.2;
+        }
+        
+        .vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-red), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .platform-card {
+            background: var(--soft-white);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--soft-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .interactive-hover {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .interactive-hover:hover::before {
+            left: 100%;
+        }
+        
+        /* Language selector */
+        .language-selector {
+            position: relative;
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 0.5rem;
+            min-width: 120px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .language-selector:hover .language-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .language-option {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .language-option:hover {
+            background-color: #F3F4F6;
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-dragon text-2xl text-red-600"></i>
+                    <span class="text-xl font-bold text-gray-800">China Social</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-gray-600 hover:text-red-600 transition-colors">Home</a>
+                    <a href="#platforms" class="text-gray-600 hover:text-red-600 transition-colors">Platforms</a>
+                    <a href="#insights" class="text-gray-600 hover:text-red-600 transition-colors">Insights</a>
+                    <a href="#about" class="text-gray-600 hover:text-red-600 transition-colors">About</a>
+                    
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="flex items-center space-x-2 text-gray-600 hover:text-red-600 transition-colors">
+                            <i class="fas fa-globe"></i>
+                            <span>EN</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="language-dropdown">
+                            <a href="/pt/" class="language-option">Português</a>
+                            <a href="/zh/" class="language-option">中文</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-red-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#hero" class="text-gray-600 hover:text-red-600 transition-colors">Home</a>
+                    <a href="#platforms" class="text-gray-600 hover:text-red-600 transition-colors">Platforms</a>
+                    <a href="#insights" class="text-gray-600 hover:text-red-600 transition-colors">Insights</a>
+                    <a href="#about" class="text-gray-600 hover:text-red-600 transition-colors">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div id="vanta-bg" class="vanta-bg"></div>
+        <div class="relative z-10 text-center max-w-6xl mx-auto px-6">
+            <div class="floating-element mb-8">
+                <i class="fas fa-pagoda text-6xl text-red-600 opacity-80"></i>
+            </div>
+            <h1 class="hero-title gradient-text mb-8">
+                Chinese Social<br>Media
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Discover China's digital universe through platforms connecting over 1 billion users. 
+                A complete guide to the apps shaping communication, commerce, and culture in modern China.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="scrollToSection('platforms')" class="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all transform hover:scale-105 interactive-hover">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Explore Platforms
+                </button>
+                <button onclick="scrollToSection('insights')" class="border-2 border-red-600 text-red-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-600 hover:text-white transition-all transform hover:scale-105">
+                    <i class="fas fa-chart-bar mr-2"></i>
+                    View Statistics
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Overview -->
+    <section id="insights" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title text-gray-800 mb-6">Market Statistics</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    China's digital ecosystem is unique worldwide, with proprietary platforms serving the specific needs of over 1 billion users.
+                </p>
+            </div>
+            
+            <div class="stats-grid mb-16">
+                <div class="stat-item reveal">
+                    <div class="text-4xl font-bold text-red-600 mb-2">1.12B</div>
+                    <div class="text-gray-600">Social Media Users</div>
+                    <div class="text-sm text-gray-500 mt-2">+8% annually</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="text-4xl font-bold text-red-600 mb-2">99%</div>
+                    <div class="text-gray-600">Mobile Access</div>
+                    <div class="text-sm text-gray-500 mt-2">Mobile devices</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="text-4xl font-bold text-red-600 mb-2">79.1%</div>
+                    <div class="text-gray-600">Research Brands</div>
+                    <div class="text-sm text-gray-500 mt-2">Before purchasing</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="text-4xl font-bold text-red-600 mb-2">7+</div>
+                    <div class="text-gray-600">Major Platforms</div>
+                    <div class="text-sm text-gray-500 mt-2">Proprietary ecosystem</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Platforms Section -->
+    <section id="platforms" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title text-gray-800 mb-6">Major Platforms</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Meet the most influential social media platforms in China's digital ecosystem and their unique characteristics.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- WeChat -->
+                <div class="platform-card reveal interactive-hover">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fab fa-weixin text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title text-gray-800">WeChat</h3>
+                                <p class="text-gray-600">Super App</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            China's most dominant app, combining messaging, payments, commerce, and services in a single platform. Essential for daily life.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Users</span>
+                                <span class="font-semibold text-green-600">1.38B</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Main Function</span>
+                                <span class="font-semibold">All-in-one</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Equivalent</span>
+                                <span class="font-semibold">WhatsApp + App Store</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Founded</span>
+                                <span class="font-semibold">Tencent</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>Launched 2011</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Douyin -->
+                <div class="platform-card reveal interactive-hover">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-black rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fab fa-tiktok text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title text-gray-800">Douyin</h3>
+                                <p class="text-gray-600">Short Video</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Chinese version of TikTok, dominating the short video market with integrated commerce and live streaming. Where products go viral.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Users</span>
+                                <span class="font-semibold text-black">766M</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Main Function</span>
+                                <span class="font-semibold">Videos + Commerce</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Equivalent</span>
+                                <span class="font-semibold">TikTok</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Founded</span>
+                                <span class="font-semibold">ByteDance</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>Launched 2016</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Xiaohongshu -->
+                <div class="platform-card reveal interactive-hover">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-red-500 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-book text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title text-gray-800">Xiaohongshu</h3>
+                                <p class="text-gray-600">RED/Lifestyle</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Lifestyle and product discovery platform, popular among urban women. Combines Instagram with Pinterest and e-commerce.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Users</span>
+                                <span class="font-semibold text-red-600">300M</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Main Function</span>
+                                <span class="font-semibold">Reviews + Lifestyle</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Equivalent</span>
+                                <span class="font-semibold">Instagram + Pinterest</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Audience</span>
+                                <span class="font-semibold">79% Female</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>Launched 2013</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weibo -->
+                <div class="platform-card reveal interactive-hover">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fab fa-twitter text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title text-gray-800">Weibo</h3>
+                                <p class="text-gray-600">Microblogging</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Microblogging platform where news spreads rapidly. Used by celebrities, brands, and for public discussions.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Users</span>
+                                <span class="font-semibold text-blue-600">591M</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Main Function</span>
+                                <span class="font-semibold">News + Trends</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Equivalent</span>
+                                <span class="font-semibold">Twitter</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Gender</span>
+                                <span class="font-semibold">51% Female</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>Launched 2009</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QQ -->
+                <div class="platform-card reveal interactive-hover">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-comments text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title text-gray-800">QQ</h3>
+                                <p class="text-gray-600">Messenger</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Tencent's classic messenger, still popular among youth and gamers. Offers entertainment features and customization.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Users</span>
+                                <span class="font-semibold text-blue-600">534M</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Main Function</span>
+                                <span class="font-semibold">Chat + Gaming</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Equivalent</span>
+                                <span class="font-semibold">MSN Messenger</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Avg Age</span>
+                                <span class="font-semibold">< 25 years</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>Launched 1999</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kuaishou -->
+                <div class="platform-card reveal interactive-hover">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-video text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title text-gray-800">Kuaishou</h3>
+                                <p class="text-gray-600">Short Video</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Short video platform focused on authenticity and communities in smaller cities. Strong in live commerce.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Users</span>
+                                <span class="font-semibold text-orange-600">712M</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Main Function</span>
+                                <span class="font-semibold">Videos + Live Commerce</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Equivalent</span>
+                                <span class="font-semibold">TikTok Alternative</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Focus</span>
+                                <span class="font-semibold">Tier 3-4 Cities</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>Launched 2011</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bilibili -->
+                <div class="platform-card reveal interactive-hover">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-play text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title text-gray-800">Bilibili</h3>
+                                <p class="text-gray-600">Video/Long-form</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Long-form video platform focused on anime, games, and educational content. Strong community of young and engaged users.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Users</span>
+                                <span class="font-semibold text-pink-600">368M</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Main Function</span>
+                                <span class="font-semibold">Videos + Anime</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Equivalent</span>
+                                <span class="font-semibold">YouTube + Netflix</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Age</span>
+                                <span class="font-semibold">18-35 years</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>Launched 2009</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title text-gray-800 mb-6">Detailed Comparison</h2>
+                <p class="text-xl text-gray-600">
+                    Comparative analysis of the main characteristics of each platform
+                </p>
+            </div>
+
+            <div class="overflow-x-auto reveal">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-800">Platform</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-800">Users</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-800">Main Audience</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-800">Best For</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-800">Unique Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-weixin text-green-500 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-semibold">WeChat</div>
+                                            <div class="text-sm text-gray-500">Tencent</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">
+                                    <div class="font-semibold">1.38B</div>
+                                    <div class="text-sm text-gray-500">+46M yearly</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">All ages</td>
+                                <td class="px-6 py-4 text-gray-700">Communication + Payments</td>
+                                <td class="px-6 py-4 text-gray-700">Integrated Super App</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-tiktok text-black text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-semibold">Douyin</div>
+                                            <div class="text-sm text-gray-500">ByteDance</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">
+                                    <div class="font-semibold">766M</div>
+                                    <div class="text-sm text-gray-500">90% daily use</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Youth (16-35)</td>
+                                <td class="px-6 py-4 text-gray-700">Viral marketing + Sales</td>
+                                <td class="px-6 py-4 text-gray-700">Integrated commerce</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-book text-red-500 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-semibold">Xiaohongshu</div>
+                                            <div class="text-sm text-gray-500">Xingyin</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">
+                                    <div class="font-semibold">300M</div>
+                                    <div class="text-sm text-gray-500">79% female</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Urban women</td>
+                                <td class="px-6 py-4 text-gray-700">Reviews + Lifestyle</td>
+                                <td class="px-6 py-4 text-gray-700">Review community</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-twitter text-blue-500 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-semibold">Weibo</div>
+                                            <div class="text-sm text-gray-500">Sina Corp</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">
+                                    <div class="font-semibold">591M</div>
+                                    <div class="text-sm text-gray-500">Growing</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Celebrities + Influencers</td>
+                                <td class="px-6 py-4 text-gray-700">Trends + PR</td>
+                                <td class="px-6 py-4 text-gray-700">Trending topics</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-comments text-blue-600 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-semibold">QQ</div>
+                                            <div class="text-sm text-gray-500">Tencent</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">
+                                    <div class="font-semibold">534M</div>
+                                    <div class="text-sm text-gray-500">27% < 25 years</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Youth + Gamers</td>
+                                <td class="px-6 py-4 text-gray-700">Chat + Entertainment</td>
+                                <td class="px-6 py-4 text-gray-700">Avatar customization</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-video text-orange-500 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-semibold">Kuaishou</div>
+                                            <div class="text-sm text-gray-500">Kuaishou Tech</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">
+                                    <div class="font-semibold">712M</div>
+                                    <div class="text-sm text-gray-500">133min/day</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Smaller cities</td>
+                                <td class="px-6 py-4 text-gray-700">Live commerce + Rural</td>
+                                <td class="px-6 py-4 text-gray-700">Authentic content</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-play text-pink-500 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-semibold">Bilibili</div>
+                                            <div class="text-sm text-gray-500">Bilibili Inc.</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">
+                                    <div class="font-semibold">368M</div>
+                                    <div class="text-sm text-gray-500">18-35 years</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Gen Z + Anime fans</td>
+                                <td class="px-6 py-4 text-gray-700">Long content + Education</td>
+                                <td class="px-6 py-4 text-gray-700">Anime + Gaming culture</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insights -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title text-gray-800 mb-6">Key Insights</h2>
+                <p class="text-xl text-gray-600">
+                    Key factors to understand the success of social media in China
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg reveal">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Mobile-First</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        99% of users access internet via mobile, making mobile-optimized platforms essential.
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        <strong>Impact:</strong> Responsive design is mandatory
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shopping-cart text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Social Commerce</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Native e-commerce integration in social media, allowing direct purchases within apps.
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        <strong>Example:</strong> Douyin generated 380B yuan in 2022
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg reveal">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Closed Communities</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Focus on "private traffic" and engaged communities, different from open Western models.
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        <strong>Advantage:</strong> Higher engagement and conversion
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg reveal">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-crown text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">KOL Influencers</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Key Opinion Leaders (KOLs) have significant influence on purchasing decisions and cultural trends.
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        <strong>Power:</strong> 79% of users follow KOLs
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg reveal">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-gamepad text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Gamification</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Game elements integrated into platforms to increase engagement and user loyalty.
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        <strong>Examples:</strong> QQ Show, Bilibili coins
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg reveal">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Closed Ecosystem</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Proprietary platforms operating independently from the global internet ecosystem.
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        <strong>Result:</strong> Unique and protected market
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-12 reveal">
+                    <h2 class="section-title text-gray-800 mb-6">About This Guide</h2>
+                    <p class="text-xl text-gray-600 leading-relaxed mb-8">
+                        This guide was developed to provide a comprehensive overview of China's unique social media ecosystem, 
+                        which operates independently from Western global platforms.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">2024</div>
+                            <div class="text-gray-600">Updated Data</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">7+</div>
+                            <div class="text-gray-600">Platforms Analyzed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">1B+</div>
+                            <div class="text-gray-600">Users Covered</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">3</div>
+                            <div class="text-gray-600">Languages</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <i class="fas fa-dragon text-2xl text-red-400"></i>
+                <span class="text-2xl font-bold">China Social</span>
+            </div>
+            <p class="text-gray-400 mb-6">
+                Complete guide to the social media shaping Chinese digital landscape
+            </p>
+            <div class="border-t border-gray-700 pt-6">
+                <p class="text-gray-500">
+                    © 2024 China Social Guide. Developed for educational purposes.
+                </p>
+                <p class="text-sm text-gray-600 mt-2">
+                    Data updated November 2024
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.BIRDS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            backgroundColor: 0xf5f5f4,
+            color1: 0xdc2626,
+            color2: 0xf59e0b,
+            colorMode: "lerp",
+            birdSize: 1.20,
+            wingSpan: 25.00,
+            speedLimit: 4.00,
+            separation: 20.00,
+            alignment: 20.00,
+            cohesion: 20.00,
+            quantity: 3.00
+        });
+
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Reveal animation on scroll
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Add event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            revealOnScroll();
+            
+            // Mobile menu button
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+        });
+        
+        window.addEventListener('scroll', revealOnScroll);
+        
+        // Interactive hover effects
+        document.querySelectorAll('.interactive-hover').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px) scale(1.02)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
